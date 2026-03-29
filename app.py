@@ -31,6 +31,8 @@ st.subheader("Interactive Widgets")
 # Category filter
 available_categories=['All']+sorted(data['Category'].unique().tolist())
 selected_category=st.selectbox("Select Category",available_categories)
+# Initialize filtered_data
+filtered_data=data
 if selected_category!='All':
     filtered_data=data[data['Category']==selected_category]
 st.write(f'Filtered rows: {len(filtered_data)}')
